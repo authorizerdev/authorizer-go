@@ -276,3 +276,37 @@ func TestAdminFgaResetLast(t *testing.T) {
 		t.Fatalf("FgaReset failed: %v", err)
 	}
 }
+
+// TestAdminClientCIBAOptIn sets and clears backchannel_token_delivery_mode
+// (CIBA, server 2.5.0+) over every protocol and reads it back.
+func TestAdminClientCIBAOptIn(t *testing.T) {
+	for _, p := range adminProtocols {
+		p := p
+		t.Run(string(p), func(t *testing.T) {
+			c := adminClient(t, p)
+			poll := "poll"
+			created, err := c.CreateClient(&authorizerv1.CreateClientRequest{
+				Name:                         fmt.Sprintf("ciba-%s", p),
+				AllowedScopes:                []string{"openid"},
+				BackchannelTokenDeliveryMode: &poll,
+			})
+			if err != nil {
+				t.Fatalf("[%s] CreateClient failed: %v", p, err)
+			}
+			id := created.GetClient().GetId()
+			t.Cleanup(func() { _, _ = c.DeleteClient(&authorizerv1.DeleteClientRequest{Id: id}) })
+			if got := created.GetClient().GetBackchannelTokenDeliveryMode(); got != "poll" {
+				t.Fatalf("[%s] created client delivery mode = %q, want poll", p, got)
+			}
+
+			off := ""
+			updated, err := c.UpdateClient(&authorizerv1.UpdateClientRequest{Id: id, BackchannelTokenDeliveryMode: &off})
+			if err != nil {
+				t.Fatalf("[%s] UpdateClient failed: %v", p, err)
+			}
+			if got := updated.GetClient().GetBackchannelTokenDeliveryMode(); got != "" {
+				t.Fatalf("[%s] updated client delivery mode = %q, want empty", p, got)
+			}
+		})
+	}
+}

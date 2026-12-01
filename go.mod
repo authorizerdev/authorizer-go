@@ -3,7 +3,7 @@ module github.com/authorizerdev/authorizer-go/v2
 go 1.25.5
 
 require (
-	github.com/authorizerdev/authorizer-proto-go v0.3.0
+	github.com/authorizerdev/authorizer-proto-go v0.3.1-0.20261201082321-2f9f707c8538
 	google.golang.org/grpc v1.82.1
 	google.golang.org/protobuf v1.36.11
 )

@@ -22,7 +22,7 @@ const (
 	adminFgaModelFields   = `id dsl`
 	adminFgaTupleFields   = `user relation object condition { name context }` // condition: server 2.4.10+
 
-	adminClientFields        = `id client_id name description allowed_scopes is_active created_at updated_at`
+	adminClientFields        = `id client_id name description allowed_scopes is_active backchannel_token_delivery_mode created_at updated_at` // backchannel_token_delivery_mode: server 2.5.0+
 	adminTrustedIssuerFields = `id service_account_id name issuer_url key_source_type jwks_url expected_aud subject_claim allowed_subjects issuer_type is_active spiffe_refresh_hint_seconds created_at updated_at`
 	adminOrgFields           = `id name display_name enabled created_at updated_at`
 	adminOrgMemberFields     = `id org_id user_id email given_name family_name roles created_at updated_at`
